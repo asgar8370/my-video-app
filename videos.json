@@ -4,7 +4,8 @@
     "title": "Video 2",
     "category": "General",
     "videoUrl": "https://raw.githubusercontent.com/asgar8370/my-video-app/main/videos/vid_1797245564252.mp4",
-    "filePath": "videos/vid_1797245564252.mp4"
+    "filePath": "videos/vid_1797245564252.mp4",
+    "locked": true
   },
   {
     "id": "test-1",
