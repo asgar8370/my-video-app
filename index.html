@@ -14,6 +14,8 @@
       --bg: #0f172a;
       --surface: #1e293b;
       --primary: #3b82f6;
+      --gold: #f59e0b;
+      --green: #10b981;
       --danger: #ef4444;
       --text: #f8fafc;
       --muted: #94a3b8;
@@ -28,15 +30,12 @@
       padding: 14px 16px; border-bottom: 1px solid var(--border);
     }
     .header-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-    .brand { display: flex; align-items: center; gap: 10px; font-size: 1.2rem; font-weight: 700; }
+    .brand { display: flex; align-items: center; gap: 10px; font-size: 1.2rem; font-weight: 700; cursor: pointer; user-select: none; }
     .brand-icon {
       width: 32px; height: 32px; border-radius: 8px; background: var(--primary);
       display: grid; place-items: center; font-size: 14px;
     }
-    .admin-btn {
-      background: var(--surface); color: var(--text); border: 1px solid var(--border);
-      padding: 7px 12px; border-radius: 10px; font-size: 0.85rem; font-weight: 600; cursor: pointer;
-    }
+    .tap-hint { font-size: 0.75rem; color: var(--muted); }
     .search-box {
       width: 100%; padding: 10px 14px; border-radius: 12px; border: 1px solid var(--border);
       background: var(--surface); color: var(--text); font-size: 0.95rem; outline: none;
@@ -68,10 +67,22 @@
       background: linear-gradient(135deg, #1d4ed8, #0f172a);
       display: grid; place-items: center; cursor: pointer;
     }
+    .thumb-wrap.locked-bg {
+      background: linear-gradient(135deg, #78350f, #0f172a);
+    }
     .play-badge {
       width: 50px; height: 50px; border-radius: 50%;
-      background: rgba(15, 23, 42, 0.8); display: grid; place-items: center;
+      background: rgba(15, 23, 42, 0.82); display: grid; place-items: center;
       font-size: 18px; border: 2px solid rgba(255,255,255,0.85);
+    }
+    .lock-pill {
+      position: absolute; top: 10px; right: 10px;
+      background: rgba(15, 23, 42, 0.88); border: 1px solid var(--gold);
+      color: #fbbf24; padding: 4px 10px; border-radius: 999px;
+      font-size: 0.75rem; font-weight: 700;
+    }
+    .lock-pill.unlocked {
+      border-color: var(--green); color: #34d399;
     }
     .card-body { padding: 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
     .card-title { font-size: 1rem; font-weight: 600; margin-bottom: 4px; cursor: pointer; }
@@ -98,6 +109,20 @@
     video { width: 100%; max-height: 60vh; background: #000; }
     .modal-body { padding: 16px; max-width: 600px; width: 100%; margin: 0 auto; }
 
+    /* Watch Ad Unlock Box */
+    .lock-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 24px 18px; text-align: center; margin-top: 20px;
+    }
+    .lock-icon { font-size: 42px; margin-bottom: 10px; }
+    .lock-card h2 { font-size: 1.25rem; margin-bottom: 8px; }
+    .lock-card p { color: var(--muted); font-size: 0.92rem; line-height: 1.5; margin-bottom: 18px; }
+    .ad-box {
+      display: none; background: #0b1120; border: 1px dashed var(--gold);
+      border-radius: 12px; padding: 18px; margin-bottom: 16px;
+    }
+    .timer-text { font-size: 1.15rem; font-weight: 700; color: #fbbf24; margin-top: 6px; }
+
     .form-group { margin-bottom: 14px; }
     .form-group label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 6px; }
     .input {
@@ -108,19 +133,32 @@
       width: 100%; padding: 13px; border-radius: 10px; background: var(--primary);
       color: #fff; border: none; font-weight: 700; font-size: 1rem; cursor: pointer;
     }
-    .primary-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .gold-btn {
+      width: 100%; padding: 14px; border-radius: 10px; background: var(--gold);
+      color: #0f172a; border: none; font-weight: 800; font-size: 1rem; cursor: pointer;
+    }
+    .primary-btn:disabled, .gold-btn:disabled { opacity: 0.5; cursor: not-allowed; }
     .status-box {
       margin-top: 12px; padding: 12px; border-radius: 10px; background: var(--surface);
       font-size: 0.9rem; display: none; line-height: 1.4;
     }
+    .section-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 16px; margin-bottom: 18px;
+    }
+    .section-card h3 { font-size: 1rem; margin-bottom: 12px; }
     .admin-item {
-      display: flex; justify-content: space-between; align-items: center; gap: 10px;
-      padding: 10px 12px; background: var(--surface); border-radius: 10px;
-      border: 1px solid var(--border); margin-top: 8px;
+      padding: 12px; background: var(--bg); border-radius: 10px;
+      border: 1px solid var(--border); margin-top: 10px;
+    }
+    .admin-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .mini-btn {
+      background: var(--surface); color: var(--text); border: 1px solid var(--border);
+      padding: 6px 10px; border-radius: 8px; font-size: 0.78rem; font-weight: 600; cursor: pointer;
     }
     .del-btn {
       background: rgba(239, 68, 68, 0.15); color: #f87171; border: 1px solid var(--danger);
-      padding: 6px 10px; border-radius: 8px; font-size: 0.8rem; font-weight: 600; cursor: pointer;
+      padding: 6px 10px; border-radius: 8px; font-size: 0.78rem; font-weight: 600; cursor: pointer;
     }
 
     nav {
@@ -141,11 +179,11 @@
 
   <header>
     <div class="header-row">
-      <div class="brand">
+      <div class="brand" id="secretHeaderTrigger">
         <div class="brand-icon">▶</div>
         <span>My Video App</span>
       </div>
-      <button class="admin-btn" id="openAdminBtn">+ Upload</button>
+      <span class="tap-hint" id="tapHint"></span>
     </div>
     <input type="search" id="searchInput" class="search-box" placeholder="Search videos..." />
   </header>
@@ -166,35 +204,87 @@
     </div>
   </div>
 
-  <!-- Admin Upload Screen -->
+  <!-- Watch Ad to Unlock Screen -->
+  <div class="modal" id="lockModal">
+    <div class="modal-top">
+      <button class="close-btn" id="closeLockBtn">← Back</button>
+      <span class="card-meta">Locked Video</span>
+    </div>
+    <div class="modal-body">
+      <div class="lock-card">
+        <div class="lock-icon">🔒</div>
+        <h2 id="lockVideoTitle">Video Locked</h2>
+        <p>Watch a short sponsor ad to unlock this video and watch it for free.</p>
+
+        <div class="ad-box" id="adBox">
+          <div style="font-size:0.85rem;color:#94a3b8;">SPONSOR AD RUNNING</div>
+          <div class="timer-text" id="adTimerText">Unlocking in 10s...</div>
+        </div>
+
+        <button class="gold-btn" id="watchAdBtn">▶ Watch Ad to Unlock</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Owner Upload & Ad Settings Screen (Tap App Title 5 Times to Open) -->
   <div class="modal" id="adminModal">
     <div class="modal-top">
       <button class="close-btn" id="closeAdminBtn">← Back to App</button>
-      <span class="card-meta">Owner Upload</span>
+      <span class="card-meta">Owner Panel</span>
     </div>
     <div class="modal-body">
-      <div class="form-group">
-        <label>Your Secret GitHub Upload Key (Saved on this device)</label>
-        <input type="password" id="tokenInput" class="input" placeholder="Paste your github_pat_... key here" />
-      </div>
-      <div class="form-group">
-        <label>Video Title</label>
-        <input type="text" id="titleInput" class="input" placeholder="e.g. Episode 1" />
-      </div>
-      <div class="form-group">
-        <label>Category / Folder</label>
-        <input type="text" id="categoryInput" class="input" list="catSuggestions" placeholder="e.g. General, Tutorials, Shorts" />
-        <datalist id="catSuggestions"></datalist>
-      </div>
-      <div class="form-group">
-        <label>Pick Video File (Keep under 40 MB for fast upload)</label>
-        <input type="file" id="fileInput" class="input" accept="video/*" />
-      </div>
-      <button class="primary-btn" id="uploadBtn">Upload Video to App</button>
-      <div class="status-box" id="statusBox"></div>
+      <div class="status-box" id="statusBox" style="margin-top:0;margin-bottom:14px;"></div>
 
-      <h3 style="margin-top:28px;font-size:1rem;">Manage Uploaded Videos</h3>
-      <div id="adminVideoList"></div>
+      <div class="section-card">
+        <h3>1. Owner Key</h3>
+        <div class="form-group" style="margin-bottom:0;">
+          <label>Your GitHub Upload Key (Saved on this device)</label>
+          <input type="password" id="tokenInput" class="input" placeholder="Paste your github_pat_... key here" />
+        </div>
+      </div>
+
+      <div class="section-card">
+        <h3>2. Upload New Video</h3>
+        <div class="form-group">
+          <label>Video Title</label>
+          <input type="text" id="titleInput" class="input" placeholder="e.g. Episode 2" />
+        </div>
+        <div class="form-group">
+          <label>Category / Folder</label>
+          <input type="text" id="categoryInput" class="input" list="catSuggestions" placeholder="e.g. General, Tutorials, Shorts" />
+          <datalist id="catSuggestions"></datalist>
+        </div>
+        <div class="form-group">
+          <label>Video Lock Setting</label>
+          <select id="lockSelect" class="input">
+            <option value="locked">🔒 Locked (Watch Ad to Unlock)</option>
+            <option value="free">🔓 Free (Anyone can watch directly)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Pick Video File (Under 40 MB)</label>
+          <input type="file" id="fileInput" class="input" accept="video/*" />
+        </div>
+        <button class="primary-btn" id="uploadBtn">Upload Video to App</button>
+      </div>
+
+      <div class="section-card">
+        <h3>3. Ad Revenue Settings</h3>
+        <div class="form-group">
+          <label>Ad Network Direct Link (Paste your Adsterra / Monetag Direct Link)</label>
+          <input type="url" id="adUrlInput" class="input" placeholder="https://..." />
+        </div>
+        <div class="form-group">
+          <label>Ad Watch Time (Seconds before video unlocks)</label>
+          <input type="number" id="adSecondsInput" class="input" min="5" max="60" value="10" />
+        </div>
+        <button class="primary-btn" id="saveAdConfigBtn">Save Ad Settings</button>
+      </div>
+
+      <div class="section-card">
+        <h3>4. Manage Videos & Telegram Links</h3>
+        <div id="adminVideoList"></div>
+      </div>
     </div>
   </div>
 
@@ -213,16 +303,22 @@
         id: 'test-1',
         title: 'Test Video #1',
         category: 'General',
+        locked: false,
         videoUrl: 'https://github.com/asgar8370/my-video-app/releases/download/v1/-2793856091040145662.mp4',
         filePath: ''
       }
     ];
 
     let allVideos = [];
+    let appConfig = { adUrl: '', waitSeconds: 10 };
     let activeCategory = 'All';
     let activeTab = 'all';
     let currentIndex = 0;
+    let pendingUnlockVideo = null;
+    let adCountdownTimer = null;
+
     let savedIds = JSON.parse(localStorage.getItem('savedVideos') || '[]');
+    let unlockedIds = JSON.parse(localStorage.getItem('unlockedVideos') || '[]');
 
     function esc(str) {
       return String(str || '').replace(/[&<>"']/g, c => ({
@@ -230,13 +326,37 @@
       }[c]));
     }
 
-    async function loadVideos() {
+    // Tap "My Video App" title 5 times to open hidden Owner Panel
+    let tapCount = 0;
+    let tapTimer = null;
+    document.getElementById('secretHeaderTrigger').onclick = () => {
+      tapCount++;
+      clearTimeout(tapTimer);
+      if (tapCount >= 3 && tapCount < 5) {
+        document.getElementById('tapHint').textContent = `${5 - tapCount} more taps...`;
+      }
+      if (tapCount >= 5) {
+        tapCount = 0;
+        document.getElementById('tapHint').textContent = '';
+        openAdminPanel();
+        return;
+      }
+      tapTimer = setTimeout(() => {
+        tapCount = 0;
+        document.getElementById('tapHint').textContent = '';
+      }, 2000);
+    };
+
+    async function loadAppData() {
       try {
-        const res = await fetch(`https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/videos.json?t=${Date.now()}`);
-        if (res.ok) {
-          allVideos = await res.json();
-        } else {
-          allVideos = [...DEFAULT_VIDEOS];
+        const [vidRes, cfgRes] = await Promise.all([
+          fetch(`https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/videos.json?t=${Date.now()}`),
+          fetch(`https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/config.json?t=${Date.now()}`)
+        ]);
+        allVideos = vidRes.ok ? await vidRes.json() : [...DEFAULT_VIDEOS];
+        if (cfgRes.ok) {
+          const cfg = await cfgRes.json();
+          appConfig = { adUrl: cfg.adUrl || '', waitSeconds: Number(cfg.waitSeconds) || 10 };
         }
       } catch (e) {
         allVideos = [...DEFAULT_VIDEOS];
@@ -244,6 +364,17 @@
       updateSavedCount();
       renderCategories();
       renderVideos();
+
+      // Open specific video automatically if opened from a Telegram link (?v=...)
+      const sharedId = new URLSearchParams(window.location.search).get('v');
+      if (sharedId) {
+        selectVideo(sharedId);
+      }
+    }
+
+    function isVideoUnlocked(video) {
+      if (!video.locked) return true;
+      return unlockedIds.includes(video.id);
     }
 
     function updateSavedCount() {
@@ -263,19 +394,22 @@
 
     function renderCategories() {
       const cats = ['All', ...new Set(allVideos.map(v => v.category || 'General'))];
-      document.getElementById('categoryBar').innerHTML = cats.map(c =>
-        `<button class="chip ${c === activeCategory ? 'active' : ''}" onclick="selectCategory('${esc(c)}')">${esc(c)}</button>`
+      const bar = document.getElementById('categoryBar');
+      bar.innerHTML = cats.map(c =>
+        `<button class="chip ${c === activeCategory ? 'active' : ''}" data-cat="${esc(c)}">${esc(c)}</button>`
       ).join('');
+
+      bar.querySelectorAll('.chip').forEach(btn => {
+        btn.onclick = () => {
+          activeCategory = btn.dataset.cat;
+          renderCategories();
+          renderVideos();
+        };
+      });
 
       document.getElementById('catSuggestions').innerHTML = cats
         .filter(c => c !== 'All')
         .map(c => `<option value="${esc(c)}"></option>`).join('');
-    }
-
-    function selectCategory(cat) {
-      activeCategory = cat;
-      renderCategories();
-      renderVideos();
     }
 
     function renderVideos() {
@@ -295,36 +429,110 @@
 
       grid.innerHTML = filtered.map(v => {
         const isSaved = savedIds.includes(v.id);
+        const unlocked = isVideoUnlocked(v);
+        let badgeHtml = '';
+        if (v.locked) {
+          badgeHtml = unlocked
+            ? `<span class="lock-pill unlocked">🔓 Unlocked</span>`
+            : `<span class="lock-pill">🔒 Watch Ad</span>`;
+        }
         return `
           <article class="card">
-            <div class="thumb-wrap" onclick="openPlayer('${esc(v.id)}')">
-              <div class="play-badge">▶</div>
+            <div class="thumb-wrap ${v.locked && !unlocked ? 'locked-bg' : ''}" data-play="${esc(v.id)}">
+              ${badgeHtml}
+              <div class="play-badge">${v.locked && !unlocked ? '🔒' : '▶'}</div>
             </div>
             <div class="card-body">
-              <div onclick="openPlayer('${esc(v.id)}')">
+              <div data-play="${esc(v.id)}" style="cursor:pointer;flex:1;">
                 <div class="card-title">${esc(v.title)}</div>
                 <div class="card-meta">${esc(v.category || 'General')}</div>
               </div>
-              <button class="save-btn ${isSaved ? 'saved' : ''}" onclick="toggleSave('${esc(v.id)}')">
+              <button class="save-btn ${isSaved ? 'saved' : ''}" data-save="${esc(v.id)}">
                 ${isSaved ? 'Saved' : '+ Save'}
               </button>
             </div>
           </article>
         `;
       }).join('');
+
+      grid.querySelectorAll('[data-play]').forEach(el => {
+        el.onclick = () => selectVideo(el.dataset.play);
+      });
+      grid.querySelectorAll('[data-save]').forEach(el => {
+        el.onclick = () => toggleSave(el.dataset.save);
+      });
     }
 
-    function openPlayer(id) {
-      currentIndex = allVideos.findIndex(v => v.id === id);
-      const v = allVideos[currentIndex];
-      if (!v) return;
+    function selectVideo(id) {
+      const idx = allVideos.findIndex(v => v.id === id);
+      const video = allVideos[idx];
+      if (!video) return;
+
+      if (!isVideoUnlocked(video)) {
+        openLockModal(video);
+        return;
+      }
+
+      currentIndex = idx;
       const player = document.getElementById('videoPlayer');
-      player.src = v.videoUrl;
-      document.getElementById('playerTitle').textContent = v.title;
-      document.getElementById('playerCategory').textContent = v.category || 'General';
+      player.src = video.videoUrl;
+      document.getElementById('playerTitle').textContent = video.title;
+      document.getElementById('playerCategory').textContent = video.category || 'General';
       document.getElementById('playerModal').classList.add('open');
       player.play().catch(() => {});
     }
+
+    function openLockModal(video) {
+      pendingUnlockVideo = video;
+      clearInterval(adCountdownTimer);
+      document.getElementById('lockVideoTitle').textContent = video.title;
+      document.getElementById('adBox').style.display = 'none';
+      const watchBtn = document.getElementById('watchAdBtn');
+      watchBtn.disabled = false;
+      watchBtn.textContent = '▶ Watch Ad to Unlock';
+      document.getElementById('lockModal').classList.add('open');
+    }
+
+    document.getElementById('closeLockBtn').onclick = () => {
+      clearInterval(adCountdownTimer);
+      document.getElementById('lockModal').classList.remove('open');
+    };
+
+    document.getElementById('watchAdBtn').onclick = () => {
+      if (!pendingUnlockVideo) return;
+      const watchBtn = document.getElementById('watchAdBtn');
+      const adBox = document.getElementById('adBox');
+      const timerText = document.getElementById('adTimerText');
+
+      watchBtn.disabled = true;
+      watchBtn.textContent = 'Ad in progress...';
+      adBox.style.display = 'block';
+
+      if (appConfig.adUrl) {
+        window.open(appConfig.adUrl, '_blank');
+      }
+
+      let remaining = appConfig.waitSeconds || 10;
+      timerText.textContent = `Unlocking in ${remaining}s...`;
+
+      clearInterval(adCountdownTimer);
+      adCountdownTimer = setInterval(() => {
+        remaining--;
+        if (remaining > 0) {
+          timerText.textContent = `Unlocking in ${remaining}s...`;
+        } else {
+          clearInterval(adCountdownTimer);
+          const unlockedId = pendingUnlockVideo.id;
+          if (!unlockedIds.includes(unlockedId)) {
+            unlockedIds.push(unlockedId);
+            localStorage.setItem('unlockedVideos', JSON.stringify(unlockedIds));
+          }
+          renderVideos();
+          document.getElementById('lockModal').classList.remove('open');
+          selectVideo(unlockedId);
+        }
+      }, 1000);
+    };
 
     document.getElementById('closePlayerBtn').onclick = () => {
       const player = document.getElementById('videoPlayer');
@@ -335,7 +543,11 @@
 
     document.getElementById('nextVideoBtn').onclick = () => {
       if (!allVideos.length) return;
-      openPlayer(allVideos[(currentIndex + 1) % allVideos.length].id);
+      const player = document.getElementById('videoPlayer');
+      player.pause();
+      player.src = '';
+      document.getElementById('playerModal').classList.remove('open');
+      selectVideo(allVideos[(currentIndex + 1) % allVideos.length].id);
     };
 
     document.getElementById('searchInput').oninput = renderVideos;
@@ -349,12 +561,13 @@
       };
     });
 
-    // Admin Modal & GitHub Direct Upload
-    document.getElementById('openAdminBtn').onclick = () => {
+    function openAdminPanel() {
       document.getElementById('tokenInput').value = localStorage.getItem('gh_upload_token') || '';
+      document.getElementById('adUrlInput').value = appConfig.adUrl || '';
+      document.getElementById('adSecondsInput').value = appConfig.waitSeconds || 10;
       renderAdminList();
       document.getElementById('adminModal').classList.add('open');
-    };
+    }
 
     document.getElementById('closeAdminBtn').onclick = () => {
       document.getElementById('adminModal').classList.remove('open');
@@ -365,6 +578,7 @@
       box.style.display = 'block';
       box.style.color = isError ? '#f87171' : '#34d399';
       box.textContent = msg;
+      box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
 
     function fileToBase64(file) {
@@ -376,19 +590,19 @@
       });
     }
 
-    async function saveVideosJson(token, updatedList, commitMsg) {
-      const apiUrl = `https://api.github.com/repos/${OWNER}/${REPO}/contents/videos.json`;
+    async function saveRepoJson(token, fileName, dataObj, commitMsg) {
+      const apiUrl = `https://api.github.com/repos/${OWNER}/${REPO}/contents/${fileName}`;
       let sha = null;
 
       const getRes = await fetch(`${apiUrl}?ref=${BRANCH}&t=${Date.now()}`, {
         headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json' }
       });
       if (getRes.ok) {
-        const data = await getRes.json();
-        sha = data.sha;
+        const existing = await getRes.json();
+        sha = existing.sha;
       }
 
-      const contentBase64 = btoa(unescape(encodeURIComponent(JSON.stringify(updatedList, null, 2))));
+      const contentBase64 = btoa(unescape(encodeURIComponent(JSON.stringify(dataObj, null, 2))));
       const body = { message: commitMsg, content: contentBase64, branch: BRANCH };
       if (sha) body.sha = sha;
 
@@ -404,7 +618,7 @@
 
       if (!putRes.ok) {
         const err = await putRes.json();
-        throw new Error(err.message || 'Could not update video list');
+        throw new Error(err.message || `Could not save ${fileName}`);
       }
     }
 
@@ -412,11 +626,12 @@
       const token = document.getElementById('tokenInput').value.trim();
       const title = document.getElementById('titleInput').value.trim();
       const category = document.getElementById('categoryInput').value.trim() || 'General';
+      const locked = document.getElementById('lockSelect').value === 'locked';
       const file = document.getElementById('fileInput').files[0];
 
       if (!token) return showStatus('Please paste your GitHub Upload Key first.', true);
       if (!title) return showStatus('Please enter a Video Title.', true);
-      if (!file) return showStatus('Please pick a video file from your device.', true);
+      if (!file) return showStatus('Please pick a video file.', true);
       if (file.size > 45 * 1024 * 1024) {
         return showStatus('This video is over 45 MB. Please pick a smaller video file.', true);
       }
@@ -431,7 +646,7 @@
         const ext = (file.name.split('.').pop() || 'mp4').toLowerCase().replace(/[^a-z0-9]/g, '') || 'mp4';
         const filePath = `videos/vid_${Date.now()}.${ext}`;
 
-        showStatus('2/3 Uploading video... please keep this page open.');
+        showStatus('2/3 Uploading video... keep this page open.');
         const uploadRes = await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/contents/${filePath}`, {
           method: 'PUT',
           headers: {
@@ -448,7 +663,7 @@
 
         if (!uploadRes.ok) {
           const err = await uploadRes.json();
-          throw new Error(err.message || 'Video upload failed. Check your Upload Key.');
+          throw new Error(err.message || 'Upload failed. Check your Upload Key.');
         }
 
         showStatus('3/3 Adding video to your app...');
@@ -456,12 +671,13 @@
           id: 'vid_' + Date.now(),
           title,
           category,
+          locked,
           videoUrl: `https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/${filePath}`,
           filePath
         };
 
         const updatedList = [newVideo, ...allVideos];
-        await saveVideosJson(token, updatedList, `Add ${title}`);
+        await saveRepoJson(token, 'videos.json', updatedList, `Add ${title}`);
 
         allVideos = updatedList;
         renderCategories();
@@ -478,29 +694,92 @@
       }
     };
 
+    document.getElementById('saveAdConfigBtn').onclick = async () => {
+      const token = document.getElementById('tokenInput').value.trim();
+      if (!token) return showStatus('Paste your Owner Key above first.', true);
+      localStorage.setItem('gh_upload_token', token);
+
+      const adUrl = document.getElementById('adUrlInput').value.trim();
+      const waitSeconds = Math.max(5, Math.min(60, Number(document.getElementById('adSecondsInput').value) || 10));
+
+      try {
+        showStatus('Saving ad settings...');
+        const newConfig = { adUrl, waitSeconds };
+        await saveRepoJson(token, 'config.json', newConfig, 'Update ad settings');
+        appConfig = newConfig;
+        showStatus('✅ Ad settings saved!');
+      } catch (err) {
+        showStatus('Error: ' + err.message, true);
+      }
+    };
+
+    function copyTelegramLink(id) {
+      const baseUrl = window.location.origin + window.location.pathname;
+      const shareUrl = `${baseUrl}?v=${encodeURIComponent(id)}`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(shareUrl)
+          .then(() => showStatus('✅ Telegram link copied! Paste it in your Telegram channel.'))
+          .catch(() => prompt('Copy this link for your Telegram channel:', shareUrl));
+      } else {
+        prompt('Copy this link for your Telegram channel:', shareUrl);
+      }
+    }
+
     function renderAdminList() {
       const box = document.getElementById('adminVideoList');
       box.innerHTML = allVideos.map(v => `
         <div class="admin-item">
-          <div>
-            <div style="font-weight:600;font-size:0.9rem;">${esc(v.title)}</div>
-            <div class="card-meta">${esc(v.category || 'General')}</div>
+          <div style="font-weight:600;font-size:0.92rem;">
+            ${v.locked ? '🔒' : '🔓'} ${esc(v.title)}
           </div>
-          <button class="del-btn" onclick="deleteVideo('${esc(v.id)}')">Delete</button>
+          <div class="card-meta" style="margin-top:2px;">${esc(v.category || 'General')} • ${v.locked ? 'Ad Locked' : 'Free'}</div>
+          <div class="admin-actions">
+            <button class="mini-btn" data-copy-link="${esc(v.id)}">Copy Link</button>
+            <button class="mini-btn" data-toggle-lock="${esc(v.id)}">${v.locked ? 'Make Free' : 'Lock with Ad'}</button>
+            <button class="del-btn" data-del="${esc(v.id)}">Delete</button>
+          </div>
         </div>
       `).join('');
+
+      box.querySelectorAll('[data-copy-link]').forEach(btn => {
+        btn.onclick = () => copyTelegramLink(btn.dataset.copyLink);
+      });
+      box.querySelectorAll('[data-toggle-lock]').forEach(btn => {
+        btn.onclick = () => toggleVideoLock(btn.dataset.toggleLock);
+      });
+      box.querySelectorAll('[data-del]').forEach(btn => {
+        btn.onclick = () => deleteVideo(btn.dataset.del);
+      });
+    }
+
+    async function toggleVideoLock(id) {
+      const token = document.getElementById('tokenInput').value.trim();
+      if (!token) return showStatus('Paste your Owner Key above first.', true);
+      localStorage.setItem('gh_upload_token', token);
+
+      try {
+        showStatus('Updating video lock...');
+        const updatedList = allVideos.map(v => v.id === id ? { ...v, locked: !v.locked } : v);
+        await saveRepoJson(token, 'videos.json', updatedList, 'Toggle video lock');
+        allVideos = updatedList;
+        renderVideos();
+        renderAdminList();
+        showStatus('✅ Video lock updated!');
+      } catch (err) {
+        showStatus('Error: ' + err.message, true);
+      }
     }
 
     async function deleteVideo(id) {
       const token = document.getElementById('tokenInput').value.trim();
-      if (!token) return showStatus('Paste your Upload Key above to delete videos.', true);
+      if (!token) return showStatus('Paste your Owner Key above first.', true);
       const target = allVideos.find(v => v.id === id);
       if (!target || !confirm(`Delete "${target.title}"?`)) return;
 
       try {
         showStatus('Deleting video...');
         const updatedList = allVideos.filter(v => v.id !== id);
-        await saveVideosJson(token, updatedList, `Remove ${target.title}`);
+        await saveRepoJson(token, 'videos.json', updatedList, `Remove ${target.title}`);
 
         if (target.filePath) {
           const fileApi = `https://api.github.com/repos/${OWNER}/${REPO}/contents/${target.filePath}`;
@@ -516,7 +795,7 @@
                 Accept: 'application/vnd.github+json',
                 'Content-Type': 'application/json'
               },
-              body: JSON.stringify({ message: `Delete file ${target.filePath}`, sha: info.sha, branch: BRANCH })
+              body: JSON.stringify({ message: `Delete ${target.filePath}`, sha: info.sha, branch: BRANCH })
             });
           }
         }
@@ -531,7 +810,7 @@
       }
     }
 
-    loadVideos();
+    loadAppData();
   </script>
 </body>
 </html>
